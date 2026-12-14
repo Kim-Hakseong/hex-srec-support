@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <rect x="2" y="2" width="36" height="36" rx="8" fill="#1E293B"/>
+  <rect x="2.5" y="2.5" width="35" height="35" rx="7.5" fill="none" stroke="#334155" stroke-width="1"/>
+  <!-- Top record bar (Intel HEX style segments) -->
+  <rect x="7" y="10" width="3" height="5" rx="1" fill="#F472B6"/>
+  <rect x="11.5" y="10" width="4.5" height="5" rx="1" fill="#38BDF8"/>
+  <rect x="17.5" y="10" width="9.5" height="5" rx="1" fill="#34D399"/>
+  <rect x="28.5" y="10" width="4.5" height="5" rx="1" fill="#FBBF24"/>
+  <!-- Middle record bar (S-record style segments) -->
+  <rect x="7" y="17.5" width="4.5" height="5" rx="1" fill="#F472B6"/>
+  <rect x="13" y="17.5" width="6" height="5" rx="1" fill="#A78BFA"/>
+  <rect x="20.5" y="17.5" width="6.5" height="5" rx="1" fill="#34D399"/>
+  <rect x="28.5" y="17.5" width="4.5" height="5" rx="1" fill="#FBBF24"/>
+  <!-- Bottom record bar (EOF / memory map line) -->
+  <rect x="7" y="25" width="3" height="5" rx="1" fill="#F472B6"/>
+  <rect x="11.5" y="25" width="10" height="5" rx="1" fill="#38BDF8"/>
+  <rect x="23" y="25" width="10" height="5" rx="1" fill="#FBBF24"/>
+</svg>

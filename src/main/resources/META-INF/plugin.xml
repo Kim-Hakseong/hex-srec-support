@@ -1,0 +1,63 @@
+<idea-plugin>
+    <id>tools.testbench.hexsrec</id>
+    <name>HEX &amp; SREC Record Support</name>
+    <vendor url="https://testbench.tools">testbench.tools</vendor>
+    <description><![CDATA[
+        <p>Editor support for Intel HEX and Motorola S-record firmware images across CLion, IntelliJ IDEA, and other JetBrains IDEs.</p>
+        <ul>
+            <li>Per-field syntax highlighting for start marker, byte count, address, record type, data payload, and checksum.</li>
+            <li>Live record validation for start characters, hex formatting, byte counts, record types, checksums, record-count checks, overlaps, and end-of-file markers.</li>
+            <li>One-click <b>Fix checksum</b> quick fix for records with invalid checksums.</li>
+            <li>Memory-map Structure view showing merged address ranges and start address.</li>
+        </ul>
+        <p>Supports <code>.hex</code>, <code>.ihex</code>, <code>.ihx</code>, <code>.srec</code>, <code>.s19</code>, <code>.s28</code>, <code>.s37</code>, and <code>.mot</code> files.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType
+                name="Intel HEX"
+                implementationClass="tools.testbench.hexsrec.IntelHexFileType"
+                fieldName="INSTANCE"
+                language="Intel HEX"
+                extensions="hex;ihex;ihx"/>
+        <fileType
+                name="Motorola S-record"
+                implementationClass="tools.testbench.hexsrec.SRecordFileType"
+                fieldName="INSTANCE"
+                language="Motorola S-record"
+                extensions="srec;s19;s28;s37;mot"/>
+
+        <lang.parserDefinition
+                language="Intel HEX"
+                implementationClass="tools.testbench.hexsrec.IntelHexParserDefinition"/>
+        <lang.parserDefinition
+                language="Motorola S-record"
+                implementationClass="tools.testbench.hexsrec.SRecordParserDefinition"/>
+
+        <lang.syntaxHighlighterFactory
+                language="Intel HEX"
+                implementationClass="tools.testbench.hexsrec.IntelHexSyntaxHighlighterFactory"/>
+        <lang.syntaxHighlighterFactory
+                language="Motorola S-record"
+                implementationClass="tools.testbench.hexsrec.SRecordSyntaxHighlighterFactory"/>
+
+        <colorSettingsPage
+                implementation="tools.testbench.hexsrec.HexSrecColorSettingsPage"/>
+
+        <externalAnnotator
+                language="Intel HEX"
+                implementationClass="tools.testbench.hexsrec.IntelHexExternalAnnotator"/>
+        <externalAnnotator
+                language="Motorola S-record"
+                implementationClass="tools.testbench.hexsrec.SRecordExternalAnnotator"/>
+
+        <lang.psiStructureViewFactory
+                language="Intel HEX"
+                implementationClass="tools.testbench.hexsrec.HexSrecStructureViewFactory"/>
+        <lang.psiStructureViewFactory
+                language="Motorola S-record"
+                implementationClass="tools.testbench.hexsrec.HexSrecStructureViewFactory"/>
+    </extensions>
+</idea-plugin>
